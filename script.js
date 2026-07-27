@@ -186,6 +186,16 @@ About
 
 <h2 id="jam"></h2>
 
+<div class="taskbar">
+
+<button onclick="startMenu()">
+🟢 Start
+</button>
+
+
+<div id="taskTime"></div>
+
+</div>
 
 
 <div class="navbar">
@@ -224,27 +234,43 @@ jam();
 
 function jam(){
 
-let waktu=new Date();
+    let waktu = new Date();
 
 
-let h=String(waktu.getHours()).padStart(2,"0");
-
-let m=String(waktu.getMinutes()).padStart(2,"0");
-
-let s=String(waktu.getSeconds()).padStart(2,"0");
+    let h = String(waktu.getHours()).padStart(2,"0");
+    let m = String(waktu.getMinutes()).padStart(2,"0");
+    let s = String(waktu.getSeconds()).padStart(2,"0");
 
 
-
-let jam =
-document.getElementById("jam");
+    let waktuSekarang = h + ":" + m + ":" + s;
 
 
-if(jam){
+    let jam = document.getElementById("jam");
 
-jam.innerHTML =
-h+":"+m+":"+s;
+    if(jam){
+
+        jam.innerHTML = waktuSekarang;
+
+    }
+
+
+    let task = document.getElementById("taskTime");
+
+    if(task){
+
+        task.innerHTML = waktuSekarang;
+
+    }
 
 }
+
+
+let task=document.getElementById("taskTime");
+
+if(task){
+
+task.innerHTML =
+h+":"+m+":"+s;
 
 }
 
@@ -577,5 +603,53 @@ Mini Operating System Project
 </div>
 
 `;
+
+}
+function startMenu(){
+
+
+let menu=document.createElement("div");
+
+
+menu.className="startmenu";
+
+
+menu.innerHTML=`
+
+<h2>
+HackerOS Menu
+</h2>
+
+
+<button onclick="terminal()">
+🖥 Terminal
+</button>
+
+
+<button onclick="filesApp()">
+📁 Files
+</button>
+
+
+<button onclick="settingsApp()">
+⚙ Settings
+</button>
+
+
+<button onclick="aboutApp()">
+💻 About
+</button>
+
+
+<button onclick="shutdown()">
+⏻ Shutdown
+</button>
+
+
+`;
+
+
+document.body.appendChild(menu);
+
 
 }
